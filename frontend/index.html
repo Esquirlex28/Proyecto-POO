@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSycode</title>
+
+
+    <link rel="stylesheet" href="css/estilos.css">
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script src="https://kit.fontawesome.com/a8bc51a78e.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.31.2/ace.js"></script>
+
+</head>
+
+<body>
+
+    <!-- seccion del formularioo de registarse-->
+    <section id="formulario" class="formulario d-none">
+        <div class="custom-form-card">
+            <button type="button" class="btn-close" onclick="cerrarFormulario()"></button>
+            <h3 class="text-center mb-4">Registrarse</h3>
+            <form>
+                <div class="mb-3">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Nombre </label>
+                        <input type="text" class="form-control ci" id="name" placeholder="" style="height: auto;">
+                    </div>
+                    <label for="email" class="form-label">Correo electronico</label>
+                    <input type="email" class="form-control ci" id="reg-email" placeholder="correo@ejemplo.com"
+                        style="height: auto;">
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input type="password" class="form-control ci" id="reg-password" placeholder="********"
+                        style="height: auto;">
+                </div>
+                <button onclick="mostrarDashboard()" type="submit" class="btn btn-primary w-100">Registrarse</button>
+            </form>
+        </div>
+    </section>
+    <!-- seccion del formularioo de iniciar sesion -->
+    <section id="formularioi" class="formulario d-none">
+        <div class="custom-form-card">
+            <button type="button" class="btn-close" onclick="cerrarFormulariologin()"></button>
+            <h3 class="text-center mb-4">Iniciar sesion</h3>
+            <form>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Correo electronico</label>
+                    <input type="email" class="form-control ci" id="log-email" placeholder="correo@ejemplo.com"
+                        style="height: auto;">
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input type="password" class="form-control ci" id="log-password" style="height: auto;">
+                </div>
+                <button onclick="mostrarDashboard()" type="submit" class="btn btn-primary w-100">Iniciar sesion</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- la pagina de inicio o informacion-->
+    <section id="landing-page">
+
+
+
+        <!-- NAVBAR -->
+        <div class="container mt-3">
+            <nav class="menu d-flex justify-content-between align-items-center" role="navigation"
+                aria-label="Menú principal">
+                <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-code text-primary fs-1"></i>
+                    <div class="d-none d-sm-block ms-3 text-white-50 fs-3 fw-medium">
+                        Psycode
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button id="btn-lg" onclick="abrirFormulariologin(event)" class="btn" type="button"
+                        style="background-color: #c3d7ee;">
+                        Iniciar&nbsp;Sesión
+                        <button onclick="abrirFormulario(event)" class="btn btn-primary" type="button">
+                            Registrarse
+                        </button>
+                </div>
+            </nav>
+        </div>
+
+        <!-- esta parte es donde va el slogan y el gif -->
+        <div class="container" style="padding-top: 60px; min-height: 70vh;">
+            <div class="row align-items-center">
+                <!-- Text -->
+                <div class="col-12 col-lg-6 text-center text-lg-start">
+                    <div class="display-text"
+                        style="font-size: 3rem; color: azure; font-weight: 600; line-height: 1.2;">¡Codifica sin límites,</div>
+                    <div class="display-text mb-4" style="font-size: 3rem; color: #0d6efd; font-weight: 600; margin-left: 40px;">Crea sin miedo!</div>
+
+                    <div class="d-flex justify-content-center justify-content-lg-start" style="margin-left: 130px;">
+                        <button onclick="mostrarCodificacion()" class="btn link d-flex justify-content-center"
+                            type="button" style="background-color: #0d6efd; color: white; width:160px; font-weight: bold;">
+                          COMIENZA YA
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- gif -->
+                <div id="gif" class="col-12 col-lg-6 text-center gif-container" style="border: 3px #085cda outset ; ">
+                    <img src="img/4.gif" alt="Code Savage" class="img-fluid hero-img"
+                        style="max-width: 340px; padding: 0px;">
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- cartas de informaciop -->
+        <div class="container mb-5">
+            <div class="row g-3">
+                <!-- carta de html -->
+                <div class="col-12 col-md-4">
+                    <div class="card mb-3 h-100"
+                        style="background-color:#2C303A; color: white; border: 3px #085cda outset ;">
+                        <div class="row g-0 align-items-center h-100 p-2">
+                            <div class="col-4 text-center">
+                                <i class="fa-brands fa-html5 fa-3x" style="color: #e34c26;"></i>
+                            </div>
+                            <div class="col-8">
+                                <div class="card-body p-2">
+                                    <h5 class="card-title">HTML</h5>
+                                    <p class="card-text small">Crea y estructura tu sitio web.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- carta de css-->
+                <div class="col-12 col-md-4">
+                    <div class="card mb-3 h-100"
+                        style="background-color:#2C303A; color: white; border: 3px #085cda outset ;">
+                        <div class="row g-0 align-items-center h-100 p-2">
+                            <div class="col-4 text-center">
+                                <i class="fa-brands fa-css3-alt fa-3x" style="color: #264de4;"></i>
+                            </div>
+                            <div class="col-8">
+                                <div class="card-body p-2">
+                                    <h5 class="card-title">CSS</h5>
+                                    <p class="card-text small">Diseña y da vida a tus ideas con estilos avanzados.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- carta de JS-->
+                <div class="col-12 col-md-4">
+                    <div class="card mb-3 h-100"
+                        style="background-color:#2C303A; color: white; border: 3px #085cda outset ;">
+                        <div class="row g-0 align-items-center h-100 p-2">
+                            <div class="col-4 text-center">
+                                <i class="fa-brands fa-js fa-3x" style="color: #f7df1e;"></i>
+                            </div>
+                            <div class="col-8">
+                                <div class="card-body p-2">
+                                    <h5 class="card-title">JS</h5>
+                                    <p class="card-text small">Agrega interactividad psycótica a tu sitio.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <!-- footer de la principal -->
+        <ul class="nav justify-content-center py-3" style="background-color: #000000; border-top: 1px solid #333;">
+            <li class="nav-item"><a class="nav-link text-secondary" href="#">copyright</a></li>
+            <li class="nav-item"><a class="nav-link text-secondary" href="#">@psycode</a></li>
+            <li class="nav-item"><a class="nav-link text-secondary disabled" aria-disabled="true">2025</a></li>
+        </ul>
+
+    </section>
+
+    <!-- seccion de codificacion -->
+    <section id="codificacion">
+    <section id="cinta-superior">
+    <div class="container-fluid py-2" style="background-color: #000000;"> 
+        <nav class="d-flex align-items-center justify-content-between" role="navigation">
+            
+            <div class="d-flex align-items-center">
+                <i class="fa-solid fa-code" style="font-size: 2.5rem; color:#0d6efd;"></i>
+                <div class="ms-3" style="color: rgba(255, 255, 255, 0.756); font-weight: 500 ; font-size: 2.2rem;">
+                    Psycode
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                
+                <button id="btn-c-guardar" class="btn link d-flex justify-content-center "
+                    style="background-color: #757677; width: 160px; color: #000000; font-weight: bold; background-color: #C3D7EE;"
+                    type="button">Guardar</button>
+                    
+                <button id="btn-c-compilar" onclick="runCode(event)" class="btn link d-flex justify-content-center "
+                    style="background-color: #0d6efd; width: 160px; color: white; font-weight: bold;"
+                    type="button">Compilar</button>
+                    
+            </div>
+            
+        </nav>
+    </div>
+</section>
+
+        <div class="container my-4">
+            <div class="row g-3">
+                <!-- contenedor de html -->
+                <div class="col-12 col-md-4">
+                    <div id="html-cnt" class="p-3 bg-dark text-white fw-bold text-center">HTML</div>
+                    <div class="mt-2">
+
+                        <div id="htmlEditor" class="ci" style="height: 300px;"></div>
+                    </div>
+                </div>
+
+                <!-- contenedor de CSS -->
+                <div class="col-12 col-md-4">
+                    <div id="css-cnt" class="p-3 bg-dark text-white fw-bold text-center">CSS</div>
+                    <div class="mt-2">
+
+                        <div id="cssEditor" class="ci" style="height: 300px;"></div>
+                    </div>
+                </div>
+
+                <!-- contenedor de JS -->
+                <div class="col-12 col-md-4">
+                    <div id="js-cnt" class="p-3 bg-dark text-white fw-bold text-center">JS</div>
+                    <div class="mt-2">
+
+                        <div id="jsEditor" class="ci" style="height: 300px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="final" class="container mb-5">
+            <div class="form-floating">
+                <!-- Preview del Iframe -->
+                <iframe id="preview" class="form-control" style="padding: 0;"></iframe>
+            </div>
+            <div class="text-center mt-3">
+                <button onclick="volverLanding()" class="btn btn-secondary" style="width:20% !important ;color: #000000; background-color: #C3D7EE; font-weight: bold;">Volver al
+                    Inicio</button>
+            </div>
+        </section>
+    </section>
+
+    <!--scripts del controlador-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/controlador.js"></script>
+
+
+
+    <!--seccion de planes-->
+    
+    <section id="planes">
+        <div class="container">
+            <button type="button" class="btn-close" onclick="cerrarplanes()"></button>
+            <h2 class="text-center mb-5" style="color: #FFFFFF;">Elige tu plan</h2>
+            <div class="pricing-cards-wrapper">
+                <div class="pricing-card">
+                    <h3>Básico</h3>
+                    <p class="price">$0.99<span>/mes</span></p>
+                    <p class="description">Ideal para comenzar tu aventura de código.</p>
+                    <a href="#" class="btn btn-primary">Comenzar</a>
+                    <ul>
+                        <li> 5 Proyectos Activos</li>
+                        <li> Soporte Estándar</li>
+
+                    </ul>
+                </div>
+
+                <div class="pricing-card highlighted">
+                    <div class="badge-recommend">Más popular</div>
+                    <h3>PRO</h3>
+                    <p class="price">$4.49<span>/mes</span></p>
+                    <p class="description">Desbloquea el poder total del código sin límites.</p>
+                    <a href="#" class="btn btn-highlight"
+                        style="background-color: #0d6efd !important; color: white;">¡Quiero PRO!</a>
+                    <ul>
+                        <li> Proyectos Ilimitados</li>
+                        <li> Soporte Prioritario 24/7</li>
+                        <li> Colaboración hasta 5 usuarios</li>
+                    </ul>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Ilimitado</h3>
+                    <p class="price">$9.99<span>/mes</span></p>
+                    <p class="description">Para empresas y equipos que lo quieren todo.</p>
+                    <a href="#" class="btn btn-primary">Contratar</a>
+                    <ul>
+                        <li> Proyectos Ilimitados</li>
+                        <li> Soporte Exclusivo</li>
+                        <li> Colaboración Ilimitada</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+
+
+    </section>
+
+
+    <!--seccion del area de usuario-->
+   
+<section id="area-de-usuario-personalizada" class="" style="background-color: #1e1e1e; min-height: 100vh;">
+    
+    <header class="navbar navbar-expand-lg" style="background-color: #000000; border-bottom: 2px solid #0d6efd;">
+        <div class="container-fluid">
+            <a class="navbar-brand text-white d-flex align-items-center" href="#" onclick="mostrarSeccion('area-de-usuario-personalizada')">
+                <i class="fa-solid fa-code text-primary fs-4 me-2"></i>
+                <span class="fw-bold">PsyCode Panel</span>
+            </a>
+
+            <div class="d-flex align-items-center">
+                <button class="btn btn-primary d-flex align-items-center gap-2 me-3" onclick="mostrarCodificacion()">
+                    <i class="bi bi-plus-lg"></i> Nuevo Código
+                </button>
+                
+                <div class="dropdown">
+                    <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" id="dropdownUserSimple" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img src="https://ui-avatars.com/api/?name=US&background=0d6efd&color=fff" alt="Avatar" width="32" height="32" class="rounded-circle">
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end shadow" aria-labelledby="dropdownUserSimple" style="background-color: #2c303a; border-color: #0d6efd;">
+                        <li><h6 class="dropdown-header" style="font-weight: bold;">Usuario Simple</h6></li>
+                        <li><hr class="dropdown-divider"></li>
+                        
+                         <li><a class="dropdown-item" href="#" onclick="mostrarSeccion('planes')" style="font-weight: bold;">Planes</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#" onclick="volverLanding()" style="font-weight: bold;" >Cerrar sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-5">
+        
+        <h1 class="text-white fw-light mb-4">¡Hola, Psycoder!</h1>
+        <p class="text-white-50 fs-5 mb-5">Aquí podrás gestionar todos tus códigos. Usa el botón "Nuevo Código" para empezar.</p>
+        
+        <div class="p-5 rounded" style="background-color: #2c303a; border: 1px solid #0d6efd; min-height: 400px;">
+            <h3 class="text-primary mb-3"><i class="bi bi-folder-fill me-2"></i> Mis Proyectos Recientes</h3>
+            
+            
+            <ul class="list-group list-group-flush mt-4">
+                <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between align-items-center">
+                    Proyecto Uno
+                    <button class="btn btn-sm btn-outline-primary" onclick="mostrarCodificacion()">Abrir</button>
+                </li>
+                <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between align-items-center">
+                    Dashboard V1
+                    <button class="btn btn-sm btn-outline-primary" onclick="mostrarCodificacion()">Abrir</button>
+                </li>
+            </ul>
+            
+            <div class="text-center mt-5">
+                <p class="text-white-50">Codifica sin límites, crea sin miedo.</p>
+                <button class="btn btn-lg btn-primary" onclick="mostrarCodificacion()">
+                    <i class="bi bi-hammer me-2"></i> ¡Comenzar ahora!
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="py-3 mt-auto text-center text-white-50" style="background-color: #1a1a1a; border-top: 1px solid #333;">
+        Derechos reservados @Psycode -2025-
+    </footer>
+</section>
+
+  
+
+</body>
+
+</html>

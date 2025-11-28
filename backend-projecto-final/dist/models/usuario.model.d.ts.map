@@ -1,0 +1,1 @@
+{"version":3,"file":"usuario.model.d.ts","sourceRoot":"","sources":["../../src/models/usuario.model.ts"],"names":[],"mappings":"AAAA,OAAO,QAAQ,EAAE,EAAE,QAAQ,EAAU,MAAM,UAAU,CAAC;AAGtD,MAAM,WAAW,OAAQ,SAAQ,QAAQ;IACrC,MAAM,EAAE,MAAM,CAAC;IACf,MAAM,EAAE,MAAM,CAAC;IACf,UAAU,EAAE,MAAM,CAAC;IACnB,IAAI,EAAE,QAAQ,GAAG,KAAK,GAAG,WAAW,CAAC;IACrC,aAAa,EAAE,MAAM,CAAC;CACzB;;;;;;AAyDD,wBAAkE"}
